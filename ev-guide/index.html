@@ -382,14 +382,6 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.8}
       <div class="ch"><div class="eyebrow">C-3 · Solution</div><h2>완성품 점검</h2>
         <div class="crit"><span class="badge">C-3</span><span class="top"><b>7-8점</b>4가지 모두 만족: ① 계획서에 따라 끝까지 완성 ② 목표한 대로 작동 ③ 접착·배선이 단단하고 마무리가 깔끔 ④ 앞·옆·위 모습을 이름표와 함께</span></div></div>
       <div class="self" id="self"></div>
-      <div class="dims"><div class="crit"><span class="badge">C-2 ③</span><span class="top"><b>치수대로 정확하게</b> 자르고 맞춤 — 완성한 차를 자로 재서 써요</span></div>
-        <div class="dimrow">
-          <label class="fl"><span>가로 (mm)</span><input type="number" inputmode="decimal" data-k="dimW"></label>
-          <label class="fl"><span>세로 (mm)</span><input type="number" inputmode="decimal" data-k="dimD"></label>
-          <label class="fl"><span>높이 (mm)</span><input type="number" inputmode="decimal" data-k="dimH"></label>
-        </div>
-        <p class="note">조건: 가로 180~200 × 세로 90~110 × 높이 120~150 mm <span id="dimOk"></span></p>
-      </div>
       <div class="ch"><h3>안 움직일 때 점검 순서</h3><p class="note">가장 먼저 <b>회로(전기 통로)</b>! 전기가 안 통하면 스위치도 모터도 작동할 수 없어요.</p></div>
       <ol class="fix">
         <li>건전지 +, − 방향이 맞나요?</li>
@@ -734,15 +726,13 @@ function renderDetail(){
       <div class="crit"><span class="badge">C-2 ④</span><h3>오늘의 기록 · ${i+1}단계</h3></div>
       <p class="note">차시가 끝나기 5분 전에 3칸을 <b>빠짐없이</b> 채워요. (C-2 ④ 차시별 기록)</p>
       <div class="log3">${REC.map(([f,l,ph])=>`<label class="fl"><span>${l}</span><textarea data-k="rec${i}-${f}" ></textarea></label>`).join("")}</div>
-      <div class="crit" style="margin-top:6px"><span class="badge">C-2 ④</span><h3>오늘의 과정 사진 (기록과 함께 남겨요)</h3></div>
-      <div class="photos one">${photoSlot("s"+i,`${i+1}단계 · ${D.t}`,"오늘 만든 모습",`${i+1}단계 과정 사진`)}</div>
     </div>
     <div class="stepnav">
       <button type="button" class="btn" id="prevS" ${i===0?"disabled":""}>‹ 이전</button>
       <button type="button" class="btn ${isDone(i)?"":"primary"}" id="doneS">${isDone(i)?"✓ "+(i+1)+"단계 완료됨 (취소)":(i+1)+"단계 완료 표시"}</button>
       <button type="button" class="btn" id="nextS" ${i===5?"disabled":""}>다음 ›</button>
     </div>`;
-  fill($("detail")); showPhoto("s"+i);
+  fill($("detail"));
   $("prevS").onclick=()=>go(i-1);
   $("nextS").onclick=()=>go(i+1);
   $("doneS").onclick=()=>{const v=!isDone(i); save("done"+i,v?"1":""); renderRoad(); renderDetail(); if(v&&i<5) setTimeout(()=>go(i+1),250);};
@@ -791,14 +781,6 @@ initTestDefaults(); fill($("tres"));
 const r1=x=>Math.round(x*10)/10;
 const fmt=x=>{const s=r1(x).toFixed(1); return s.endsWith(".0")&&Math.abs(x)>=10?String(Math.round(x)):s;};
 const lastV=["",""];
-function updateDims(){
-  const el=$("dimOk"); if(!el) return;
-  const w=+val("dimW"), d=+val("dimD"), h=+val("dimH");
-  if(!w||!d||!h){ el.textContent=""; return; }
-  const ok=w>=180&&w<=200&&d>=90&&d<=110&&h>=120&&h<=150;
-  el.textContent=ok?" → ✓ 조건 안에 들어요":" → ⚠️ 조건 밖이 있어요";
-}
-document.addEventListener("input",e=>{ if(e.target.dataset&&/^dim/.test(e.target.dataset.k||"")) updateDims(); });
 function updateTests(){
   [0,1].forEach(t=>{
     const unit=val(`t${t}unit`)||"";
@@ -912,9 +894,7 @@ function sendStats(){
     ["C-1","목표 3개",cnt([0,1,2].map(i=>"g"+i)),3],
     ["C-1","계획서 4요소",r6.filter(i=>["a","b","c","d"].every(f=>has(`pl${i}-${f}`))).length+(has("plwhy")?1:0),7],
     ["C-2 ①","안전 수칙",TOOLS.filter(t=>!t[2]&&has("safe-"+t[1])).length,TOOLS.filter(t=>!t[2]).length],
-    ["C-2 ③","완성 치수",cnt(["dimW","dimD","dimH"]),3],
     ["C-2 ④","차시별 기록",r6.filter(recFull).length,6],
-    ["C-2 ④","과정 사진",STEP_PH.filter(([k])=>live(k)).length,6],
     ["C-3","완성품 점검",cnt([0,1,2,3].map(i=>"self"+i)),4],
     ["C-3 ④","앞·옆·위 사진",VIEWS.filter(([k])=>live(k)).length,3],
     ["C-4","바꾼 점+이유",two.filter(r=>has(`chg${r}-b`)&&has(`chg${r}-c`)).length,2],
@@ -1133,7 +1113,7 @@ async function syncPhotos(){
 }
 let syncT=null;
 $("sbpin").addEventListener("input",()=>{ clearTimeout(syncT); if(/^\d{4}$/.test($("sbpin").value.trim())) syncT=setTimeout(syncPhotos,800); });
-renderRoad(); renderDetail(); checkGoals(); updateTests(); updateDims(); updateCloud();
+renderRoad(); renderDetail(); checkGoals(); updateTests(); updateCloud();
 syncPhotos();
 </script>
 </body>
