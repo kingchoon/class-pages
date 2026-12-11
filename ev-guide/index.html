@@ -214,6 +214,7 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.8}
 .dr .item{font-weight:600;font-size:15px;align-self:center}
 .dr input,.dr select{min-width:0;width:100%}
 .dr .calc{font-family:var(--f-mono);font-size:15px;align-self:center;color:var(--accent)}
+.d3btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:15px}
 .ana{display:flex;flex-direction:column;gap:10px}
 .imps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -411,38 +412,37 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.8}
 
     <div class="card">
       <div class="ch"><div class="eyebrow">D-1 · Measuring Method</div><h2>성과 측정 방법 정의</h2>
-        <div class="crit"><span class="badge">D-1</span><span class="top"><b>7-8점</b> 주어진 치수 조건마다 <b>어디를·어떤 도구로·어떤 단위로</b> 잴지, 성공 기준을 정확하고 구체적으로</span></div>
+        <div class="crit"><span class="badge">D-1</span><span class="top">주어진 치수 조건마다 <b>어디를·어떤 도구로·어떤 단위로</b> 잴지, 성공 기준을 정확하고 구체적으로</span></div>
         <p class="note">내 전기자동차의 치수가 성공했는지 무엇으로, 어떻게 판단할지 정하세요.</p></div>
-      <div class="req"><b>차체 조건</b><span>가로 <b>180~200</b> × 세로 <b>90~110</b> × 높이 <b>120~150</b> mm</span></div>
       <div class="dt d1" id="d1"></div>
       <p class="tip">💡 성공 기준은 처음에 받은 치수 조건 그대로입니다. 조건마다 차의 어디에서 어디까지 잴지, 어떤 도구로 몇 mm 단위까지 잴지를 정확히 쓰세요. 예: "차체 길이 = 앞범퍼 끝에서 뒤 끝까지, 자로 1mm 단위"</p>
     </div>
 
     <div class="card">
       <div class="ch"><div class="eyebrow">D-2 · Analysis</div><h2>성과 분석 (자로 점검)</h2>
-        <div class="crit"><span class="badge">D-2</span><span class="top"><b>7-8점</b> 자로 잰 <b>숫자를 근거로</b> 성공 기준과 비교하고, 못 맞춘 까닭과 주행할 때 예상되는 점까지 분석</span></div>
+        <div class="crit"><span class="badge">D-2</span><span class="top">자로 잰 <b>숫자를 근거로</b> 성공 기준과 비교하고, 못 맞춘 까닭과 주행할 때 예상되는 점까지 분석</span></div>
         <p class="note">자로 직접 재고, D-1에서 정한 성공 기준과 비교하세요. 단위는 mm입니다.</p></div>
       <div class="dt d2" id="d2"></div>
       <p class="tip">💡 ④와 ⑤가 다르면 바퀴축이 삐뚤어진 것이라 차가 한쪽으로 휠 수 있습니다.</p>
       <div class="ana">
         <div class="fl"><span>분석: 점검 결과, 내 전기자동차는 성공 기준을</span><div class="vpick" role="radiogroup" aria-label="성공 기준 만족 정도"><label><input type="radio" name="dres" data-k="dres" value="모두"><span>모두</span></label><label><input type="radio" name="dres" data-k="dres" value="일부"><span>일부</span></label><label><input type="radio" name="dres" data-k="dres" value="거의 못"><span>거의 못</span></label> <span style="align-self:center">만족했다.</span></div></div>
-        <label class="fl"><span>기준을 못 맞춘 항목</span><input type="text" data-k="dfail"></label>
-        <label class="fl"><span>그 이유</span><textarea data-k="dwhy" rows="2"></textarea></label>
+        <label class="fl"><span>기준을 못 맞춘 항목과 그 이유</span><textarea data-k="dwhy" rows="3"></textarea></label>
         <label class="fl"><span>이 결과로 주행할 때 예상되는 점</span><textarea data-k="dpredict" rows="2"></textarea></label>
       </div>
     </div>
 
     <div class="card">
       <div class="ch"><div class="eyebrow">D-3 · Improvements</div><h2>개선 방안 제시</h2>
-        <div class="crit"><span class="badge">D-3</span><span class="top"><b>7-8점</b> 점검 결과를 바탕으로 <b>원인·고칠 방법·좋아질 점</b>을 연결해 구체적으로</span></div>
+        <div class="crit"><span class="badge">D-3</span><span class="top">점검 결과를 바탕으로 <b>원인·고칠 방법·좋아질 점</b>을 연결해 구체적으로</span></div>
         <p class="note">D-2에서 기준을 못 맞췄거나 아쉬운 항목을 골라 고칠 방법을 쓰세요.</p></div>
       <div class="dt d3" id="d3"></div>
+      <div class="row d3btns"><button type="button" class="btn primary" id="d3add">＋ 개선 방안 칸 추가</button><button type="button" class="btn warn" id="d3del">－ 마지막 칸 지우기</button><span class="note" id="d3info"></span></div>
       <p class="tip">💡 원인 예시: 자르기·표시를 정확히 안 함, 바퀴축 구멍 위치가 다름, 접착이 비뚤어짐, 바퀴가 헐거움</p>
     </div>
 
     <div class="card">
       <div class="ch"><div class="eyebrow">D-4 · Reflection</div><h2>자기 성찰</h2>
-        <div class="crit"><span class="badge">D-4</span><span class="top"><b>7-8점</b> 잘한 점·어려웠던 점과 해결·다르게 할 점을 <b>내 경험을 근거로</b> 깊이 있게</span></div>
+        <div class="crit"><span class="badge">D-4</span><span class="top">잘한 점·어려웠던 점과 해결·다르게 할 점을 <b>내 경험을 근거로</b> 깊이 있게</span></div>
         <p class="note">전기자동차를 만들며 겪은 과정을 돌아보세요.</p></div>
       <div class="ana">
         <label class="fl"><span>1) 제작하면서 가장 잘했다고 생각하는 점과 그 이유</span><textarea data-k="dref0" rows="3"></textarea></label>
@@ -742,7 +742,6 @@ fill($("self"));
 const D1_WHERE=["앞범퍼에서 트렁크까지","범퍼의 길이 & 트렁크 길이","범퍼 밑에서 지붕 위까지"];
 // D-2 점검 항목
 const D2_ITEMS=["① 차체 길이","② 차체 폭","③ 바퀴 지름","④ 앞바퀴축~뒷바퀴축 거리(왼쪽)","⑤ 앞바퀴축~뒷바퀴축 거리(오른쪽)"];
-const D3_ROWS=5;
 function initDDefaults(){
   D1_WHERE.forEach((w,i)=>{ if(ls.get(PFX+`d1w${i}`)===null) save(`d1w${i}`,w); });
 }
@@ -758,22 +757,41 @@ $("d2").innerHTML=`<div class="dr h"><span>점검 항목</span><span>치수 조�
     <span class="item">${n}</span>
     <label class="fl"><input type="text" data-k="d2c${i}" aria-label="${n} 치수 조건"></label>
     <label class="fl"><input type="number" inputmode="decimal" step="any" data-k="d2r${i}" aria-label="${n} 실제 치수"></label>
-    ${i===4?`<span class="calc" aria-live="polite">④와⑤ 차이: <b id="d45">–</b></span>`:`<label class="fl"><input type="text" data-k="d2d${i}" aria-label="${n} 차이"></label>`}
+    <label class="fl">${i===4?`<span>④와⑤ 차이</span>`:""}<input type="text" data-k="d2d${i}" aria-label="${i===4?"④와 ⑤ 차이":n+" 차이"}"></label>
     <label class="fl"><select data-k="d2o${i}" aria-label="${n} 기준 만족"><option value=""> </option><option>○</option><option>×</option></select></label></div>`).join("");
-$("d3").innerHTML=`<div class="dr h"><span>점검 번호</span><span>원인</span><span>고칠 방법</span><span>고친 후 무엇이 좋아질까?</span></div>`+
-  Array.from({length:D3_ROWS},(_,i)=>`<div class="dr">
+// D-3: 학생마다 개선 방안 개수가 달라서 ＋/－ 버튼으로 칸 수를 정함 (0~8칸)
+const D3_MAX=8;
+const d3n=()=>{ const v=ls.get(PFX+"d3cnt"); const n=v===null?1:parseInt(v,10); return Math.min(D3_MAX,Math.max(0,Number.isFinite(n)?n:1)); };
+function renderD3(){
+  const n=d3n();
+  $("d3").innerHTML=(n?`<div class="dr h"><span>점검 번호</span><span>원인</span><span>고칠 방법</span><span>고친 후 무엇이 좋아질까?</span></div>`:`<p class="note">개선할 점이 있으면 아래 ＋ 버튼을 눌러 칸을 만드세요.</p>`)+
+    Array.from({length:n},(_,i)=>`<div class="dr">
     <label class="fl"><input type="text" data-k="d3n${i}" aria-label="${i+1}번 점검 번호"></label>
     <label class="fl"><input type="text" data-k="d3a${i}" aria-label="${i+1}번 원인"></label>
     <label class="fl"><input type="text" data-k="d3b${i}" aria-label="${i+1}번 고칠 방법"></label>
     <label class="fl"><input type="text" data-k="d3c${i}" aria-label="${i+1}번 좋아질 점"></label></div>`).join("");
+  fill($("d3"));
+  $("d3add").disabled=n>=D3_MAX; $("d3del").disabled=n<=0;
+  $("d3info").textContent=n?`지금 ${n}칸`:"";
+}
+$("d3add").onclick=()=>{ save("d3cnt",String(d3n()+1)); renderD3(); setDirty(true); scheduleAuto(); const f=$("d3").querySelectorAll(".dr:not(.h)"); if(f.length) f[f.length-1].querySelector("input").focus(); };
+(function(){ // 쓴 내용이 있는 칸은 두 번 눌러야 지워짐
+  const btn=$("d3del"), label=btn.textContent; let armed=0,t;
+  btn.addEventListener("click",()=>{
+    const n=d3n(); if(n<=0) return; const i=n-1;
+    const used=["n","a","b","c"].some(f=>val(`d3${f}${i}`).trim());
+    if(used&&!armed){ armed=1; btn.textContent="쓴 내용이 지워져요. 한 번 더 누르기"; t=setTimeout(()=>{armed=0;btn.textContent=label;},3000); return; }
+    clearTimeout(t); armed=0; btn.textContent=label;
+    ["n","a","b","c"].forEach(f=>ls.del(PFX+`d3${f}${i}`));
+    save("d3cnt",String(i)); renderD3(); setDirty(true); scheduleAuto(); updateSendList();
+  });
+})();
+renderD3();
 initDDefaults();
-// ④와 ⑤ 실제 치수 차이 자동 계산
-const d45=()=>{ const a=parseFloat(val("d2r3")), b=parseFloat(val("d2r4")); return Number.isFinite(a)&&Number.isFinite(b)?String(Math.round(Math.abs(a-b)*10)/10)+" mm":""; };
-function updateD(){ const t=d45(); $("d45").textContent=t||"–"; updateProg(); }
+function updateD(){ updateProg(); }
 // (예전 주행 테스트 함수 이름을 그대로 써서, 다른 곳에서 불러도 오류가 나지 않게)
 function updateTests(){ updateD(); }
 function initTestDefaults(){ initDDefaults(); }
-document.addEventListener("input",e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k==="d2r3"||k==="d2r4") updateD(); });
 fill(document);
 
 /* 진행률: 제작 완료 6 + 기록 6 */
@@ -879,7 +897,7 @@ function sendStats(){
     ["D-1","측정 방법",[0,1,2].filter(i=>["g","c","t","u"].every(f=>has(`d1${f}${i}`))).length,3],
     ["D-2","자로 점검",[0,1,2,3,4].filter(i=>has(`d2r${i}`)&&has(`d2o${i}`)).length,5],
     ["D-2","분석",cnt(["dres","dwhy","dpredict"]),3],
-    ["D-3","개선 방안",Array.from({length:D3_ROWS},(_,i)=>i).filter(i=>has(`d3a${i}`)&&has(`d3b${i}`)).length,2],
+    ["D-3","개선 방안",Array.from({length:d3n()},(_,i)=>i).filter(i=>has(`d3a${i}`)&&has(`d3b${i}`)).length,d3n()],
     ["D-4","자기 성찰",cnt(["dref0","dref1","dref2"]),3]
   ];
 }
@@ -901,10 +919,10 @@ function collect(){
     // 새 평가 D (자로 점검)
     evalD:{
       measure:[0,1,2].map(i=>({given:g(`d1g${i}`),where:g(`d1w${i}`),criteria:g(`d1c${i}`),tool:g(`d1t${i}`),unit:g(`d1u${i}`)})),
-      check:D2_ITEMS.map((n,i)=>({item:n,cond:g(`d2c${i}`),real:g(`d2r${i}`),diff:i===4?d45():g(`d2d${i}`),ok:g(`d2o${i}`)})),
-      diff45:d45(),
-      result:g("dres"),failItem:g("dfail"),why:g("dwhy"),predict:g("dpredict"),
-      imps:Array.from({length:D3_ROWS},(_,i)=>({no:g(`d3n${i}`),cause:g(`d3a${i}`),how:g(`d3b${i}`),effect:g(`d3c${i}`)})),
+      check:D2_ITEMS.map((n,i)=>({item:n,cond:g(`d2c${i}`),real:g(`d2r${i}`),diff:g(`d2d${i}`),ok:g(`d2o${i}`)})),
+      diff45:g("d2d4"),
+      result:g("dres"),failItem:"",why:g("dwhy"),predict:g("dpredict"),
+      imps:Array.from({length:d3n()},(_,i)=>({no:g(`d3n${i}`),cause:g(`d3a${i}`),how:g(`d3b${i}`),effect:g(`d3c${i}`)})),
       reflect:[0,1,2].map(i=>g(`dref${i}`))
     },
     // 예전 서버 코드가 멈추지 않게 남겨 둔 빈 칸 (예전 주행 테스트 항목)
@@ -1023,8 +1041,9 @@ function applyLoaded(out){
   const d=a.d4||{}; S("d4good",d.good);S("d4bad",d.bad);S("d4change",d.change);S("d4learn",d.learn);
   const e=a.evalD||{};
   (e.measure||[]).forEach((m,i)=>{S(`d1g${i}`,m.given);S(`d1w${i}`,m.where);S(`d1c${i}`,m.criteria);S(`d1t${i}`,m.tool);S(`d1u${i}`,m.unit);});
-  (e.check||[]).forEach((c,i)=>{S(`d2c${i}`,c.cond);S(`d2r${i}`,c.real);if(i!==4)S(`d2d${i}`,c.diff);S(`d2o${i}`,c.ok);});
-  S("dres",e.result);S("dfail",e.failItem);S("dwhy",e.why);S("dpredict",e.predict);
+  (e.check||[]).forEach((c,i)=>{S(`d2c${i}`,c.cond);S(`d2r${i}`,c.real);S(`d2d${i}`,i===4?(e.diff45||c.diff):c.diff);S(`d2o${i}`,c.ok);});
+  S("dres",e.result);S("dwhy",[e.failItem,e.why].filter(x=>x&&String(x).trim()).join(" / "));S("dpredict",e.predict);
+  if(e.imps) S("d3cnt",Math.min(8,e.imps.length));
   (e.imps||[]).forEach((m,i)=>{S(`d3n${i}`,m.no);S(`d3a${i}`,m.cause);S(`d3b${i}`,m.how);S(`d3c${i}`,m.effect);});
   (e.reflect||[]).forEach((r,i)=>S(`dref${i}`,r));
   if(!e.measure) ["d1w0","d1w1","d1w2"].forEach(k=>ls.del(PFX+k)); // 기본값이 다시 들어가게
