@@ -742,13 +742,12 @@ fill($("self"));
 const D1_WHERE=["앞범퍼에서 트렁크까지","범퍼의 길이 & 트렁크 길이","범퍼 밑에서 지붕 위까지"];
 // D-2 점검 항목
 const D2_ITEMS=["① 차체 길이","② 차체 폭","③ 바퀴 지름","④ 앞바퀴축~뒷바퀴축 거리(왼쪽)","⑤ 앞바퀴축~뒷바퀴축 거리(오른쪽)"];
-function initDDefaults(){
-  D1_WHERE.forEach((w,i)=>{ if(ls.get(PFX+`d1w${i}`)===null) save(`d1w${i}`,w); });
-}
+// '어디를 재나요?'는 선생님이 정한 내용이라 학생이 고칠 수 없게 글자로만 보여 줌
+function initDDefaults(){ D1_WHERE.forEach((w,i)=>ls.del(PFX+`d1w${i}`)); }
 $("d1").innerHTML=`<div class="dr h"><span>주어진 치수</span><span>어디를 재나요?</span><span>성공 기준</span><span>도구</span><span>단위</span></div>`+
   D1_WHERE.map((w,i)=>`<div class="dr">
     <label class="fl"><input type="text" data-k="d1g${i}" aria-label="${i+1}번 주어진 치수"></label>
-    <label class="fl"><input type="text" data-k="d1w${i}" aria-label="${i+1}번 어디를 재나요"></label>
+    <span class="item">${w}</span>
     <label class="fl"><input type="text" data-k="d1c${i}" aria-label="${i+1}번 성공 기준"></label>
     <label class="fl"><input type="text" data-k="d1t${i}" aria-label="${i+1}번 도구"></label>
     <label class="fl"><input type="text" data-k="d1u${i}" aria-label="${i+1}번 단위"></label></div>`).join("");
@@ -918,7 +917,7 @@ function collect(){
     changes:[0,1].map(r=>({kind:g(`chg${r}-k`),before:g(`chg${r}-a`),after:g(`chg${r}-b`),why:g(`chg${r}-c`)})),
     // 새 평가 D (자로 점검)
     evalD:{
-      measure:[0,1,2].map(i=>({given:g(`d1g${i}`),where:g(`d1w${i}`),criteria:g(`d1c${i}`),tool:g(`d1t${i}`),unit:g(`d1u${i}`)})),
+      measure:[0,1,2].map(i=>({given:g(`d1g${i}`),where:D1_WHERE[i],criteria:g(`d1c${i}`),tool:g(`d1t${i}`),unit:g(`d1u${i}`)})),
       check:D2_ITEMS.map((n,i)=>({item:n,cond:g(`d2c${i}`),real:g(`d2r${i}`),diff:g(`d2d${i}`),ok:g(`d2o${i}`)})),
       diff45:g("d2d4"),
       result:g("dres"),failItem:"",why:g("dwhy"),predict:g("dpredict"),
@@ -1040,13 +1039,12 @@ function applyLoaded(out){
   (a.imps||[]).forEach((m,i)=>{S(`imp${i}-a`,m.problem);S(`imp${i}-b`,m.how);S(`imp${i}-c`,m.effect);});
   const d=a.d4||{}; S("d4good",d.good);S("d4bad",d.bad);S("d4change",d.change);S("d4learn",d.learn);
   const e=a.evalD||{};
-  (e.measure||[]).forEach((m,i)=>{S(`d1g${i}`,m.given);S(`d1w${i}`,m.where);S(`d1c${i}`,m.criteria);S(`d1t${i}`,m.tool);S(`d1u${i}`,m.unit);});
+  (e.measure||[]).forEach((m,i)=>{S(`d1g${i}`,m.given);S(`d1c${i}`,m.criteria);S(`d1t${i}`,m.tool);S(`d1u${i}`,m.unit);});
   (e.check||[]).forEach((c,i)=>{S(`d2c${i}`,c.cond);S(`d2r${i}`,c.real);S(`d2d${i}`,i===4?(e.diff45||c.diff):c.diff);S(`d2o${i}`,c.ok);});
   S("dres",e.result);S("dwhy",[e.failItem,e.why].filter(x=>x&&String(x).trim()).join(" / "));S("dpredict",e.predict);
   if(e.imps) S("d3cnt",Math.min(8,e.imps.length));
   (e.imps||[]).forEach((m,i)=>{S(`d3n${i}`,m.no);S(`d3a${i}`,m.cause);S(`d3b${i}`,m.how);S(`d3c${i}`,m.effect);});
   (e.reflect||[]).forEach((r,i)=>S(`dref${i}`,r));
-  if(!e.measure) ["d1w0","d1w1","d1w2"].forEach(k=>ls.del(PFX+k)); // 기본값이 다시 들어가게
   if(out.name) S("sbname",out.name);
   ALLPH.forEach(([k])=>{ delete photos[k]; });
   Object.keys(out.photos||{}).forEach(k=>{photos[k]=Object.assign({},out.photos[k],{sent:true,srv:true}); keepPhoto(k);});
